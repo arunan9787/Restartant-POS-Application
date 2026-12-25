@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TableTap POS (Simple Code)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div id="loginScreen">
+ <div class="loginBox">
+  <h1>TableTap POS</h1>
+  <div><label for="loginUser">Username</label><input id="loginUser"></div>
+  <div><label for="loginPass">Password</label><input id="loginPass" type="password"></div>
+  <div id="loginError"></div>
+  <button onclick="login()">Login</button>
+  <p style="font-size:12px;color:var(--mut)">First time? Use admin / admin123</p>
+ </div>
+</div>
+
+<!-- ===== TOP BAR ===== -->
+<div id="topBar">
+ <b>TableTap</b>
+ <input id="searchBox" type="search" placeholder="Search menu" oninput="searchMenu()">
+ <button id="logoutBtn" onclick="logout()">Logout</button>
+</div>
+
+<!-- ===== SIDE BAR ===== -->
+<nav id="sideBar">
+ <button id="nav-pos" onclick="showPage('pos')"><span>🍽️</span>POS</button>
+ <button id="nav-orders" onclick="showPage('orders')"><span>🧾</span>Orders</button>
+ <button id="nav-dashboard" onclick="showPage('dashboard')"><span>📊</span>Dashboard</button>
+ <button id="nav-menu" onclick="showPage('menu')"><span>⚙️</span>Menu</button>
+</nav>
+
+<div id="content">
+
+ <!-- ===== POS PAGE ===== -->
+ <section id="posPage">
+  <div id="menuArea">
+   <div class="tabs" id="categoryTabs"></div>
+   <div id="itemGrid"></div>
+  </div>
+  <aside id="cartPanel">
+   <h2>Current order <button id="cartCloseBtn" onclick="closeCart()">Close</button></h2>
+   <div class="typeButtons" id="typeButtons"></div>
+   <div class="twoColumns">
+    <div><label>Table</label><select id="tableSelect"></select></div>
+    <div><label>Customer</label><input id="customerName" placeholder="Name (optional)"></div>
+   </div>
+   <div id="cartLines"></div>
+   <div id="billBox"></div>
+   <div class="cartButtons">
+    <button class="grey" onclick="clearCart()">Clear</button>
+    <button onclick="sendToKitchen()">Proceed to kitchen</button>
+   </div>
+  </aside>
+  <button id="openCartBtn" onclick="openCart()">View order</button>
+ </section>
+
+ <!-- ===== ORDERS PAGE ===== -->
+ <section id="ordersPage" class="page">
+  <div class="tabs" id="orderTabs"></div>
+  <div class="cards" id="orderList"></div>
+ </section>
+
+ <!-- ===== DASHBOARD PAGE ===== -->
+ <section id="dashboardPage" class="page">
+  <div class="statGrid" id="statBoxes"></div>
+  <div class="card"><b>Top selling items</b><div id="topItems"></div></div>
+  <div class="card"><b>Payments received</b><div id="paymentList"></div></div>
+  <div class="card"><b>Recent paid orders</b><div class="tableWrap" id="recentOrders"></div></div>
+ </section>
+
+ <!-- ===== MENU PAGE ===== -->
+ <section id="menuPage" class="page">
+  <div class="card">
+   <b>Add menu item</b>
+   <div class="formGrid">
+    <div><label>Name</label><input id="newName"></div>
+    <div><label>Price (₹)</label><input id="newPrice" type="number" step="any"></div>
+    <div><label>Category</label><input id="newCategory" placeholder="e.g. Coffee"></div>
+    <div><label>Emoji</label><input id="newEmoji" maxlength="4" placeholder="🍔"></div>
+   </div>
+   <button onclick="addMenuItem()">Add item</button>
+  </div>
+  <div class="card">
+   <b>Settings</b>
+   <div class="formGrid">
+    <div><label>Tax %</label><input id="taxInput" type="number" step="any"></div>
+    <div><label>Service charge %</label><input id="serviceInput" type="number" step="any"></div>
+    <div><label>Restaurant name (on bills)</label><input id="shopNameInput"></div>
+    <div><label>Login username</label><input id="userInput"></div>
+    <div><label>Login password</label><input id="passInput" type="password"></div>
+   </div>
+   <button onclick="saveSettings()">Save settings</button>
+   <button class="red" onclick="resetAll()">Erase all data</button>
+  </div>
+  <div class="card"><b>Menu items</b><div class="tableWrap" id="menuTable"></div></div>
+ </section>
+</div>
+
+<!-- ===== POP-UP BOX (bill and confirm) ===== -->
+<div id="popup" hidden>
+ <div class="popupBox">
+  <div id="popupBody"></div>
+  <div class="popupButtons" id="popupButtons"></div>
+ </div>
+</div>
+<div id="message" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>
